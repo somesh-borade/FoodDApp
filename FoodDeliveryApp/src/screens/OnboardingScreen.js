@@ -23,7 +23,7 @@ const pages = [
   },
 ];
 
-function OnboardingScreen() {
+function OnboardingScreen({ navigation }) {
   const [pageIndex, setPageIndex] = useState(0);
   const { width } = useWindowDimensions();
   const page = pages[pageIndex];
@@ -43,7 +43,7 @@ function OnboardingScreen() {
           <Text style={styles.brandName}>MunchMate</Text>
         </View>
         {!isLastPage ? (
-          <Pressable onPress={() => setPageIndex(pages.length - 1)} hitSlop={10}>
+          <Pressable onPress={() => navigation.replace('Login')} hitSlop={10}>
             <Text style={styles.skip}>Skip</Text>
           </Pressable>
         ) : <View style={styles.skipSpace} />}
@@ -72,7 +72,7 @@ function OnboardingScreen() {
         </View>
         <Pressable
           accessibilityRole="button"
-          onPress={() => isLastPage ? null : showNextPage()}
+          onPress={() => isLastPage ? navigation.replace('Login') : showNextPage()}
           style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}>
           <Text style={styles.buttonText}>{isLastPage ? 'Get started' : 'Continue'}</Text>
           <Text style={styles.buttonArrow}>→</Text>

@@ -1,0 +1,31 @@
+# FoodDApp authentication API
+
+## Setup
+
+1. Run `npm install` in this folder.
+2. Copy `.env.example` to `.env` and fill in MongoDB Atlas and SMTP values.
+3. Run `npm run dev` while developing or `npm start` to start the API.
+4. The API listens on port `5000` by default. Check `GET /api/health`.
+
+The SMTP settings are needed for forgot password. The app emails a six-digit code that expires after 10 minutes. Passwords are hashed with bcrypt before they are saved.
+
+## Authentication endpoints
+
+All request and response bodies use JSON. Authenticated routes expect `Authorization: Bearer <token>`.
+
+| Method | Path | Body | Result |
+| --- | --- | --- | --- |
+| POST | `/api/auth/register` | `{ "name", "email", "password" }` | Creates a customer and returns `{ "token", "user" }` |
+| POST | `/api/auth/login` | `{ "email", "password" }` | Returns `{ "token", "user" }` |
+| GET | `/api/auth/me` | none | Returns the signed-in user |
+| POST | `/api/auth/logout` | none | Invalidates the current token |
+| POST | `/api/auth/forgot-password` | `{ "email" }` | Emails a reset code when the account exists |
+| POST | `/api/auth/reset-password` | `{ "email", "code", "password" }` | Changes the password and invalidates old tokens |
+
+Passwords must contain at least 8 characters. Registration requires a name with at least 2 characters. The server validates all auth input and does not accept a role from registration requests.
+
+## Mobile API address
+
+The frontend defaults to `http://127.0.0.1:5000/api` for a USB-connected Android phone. Connect the phone with USB debugging enabled, then run `adb reverse tcp:5000 tcp:5000`. This command needs to be repeated after reconnecting the phone or restarting ADB. Android cleartext HTTP is enabled in the development manifest; use HTTPS for a deployed API.
+
+For an Android emulator, use `http://10.0.2.2:5000/api` instead. For a phone over Wi-Fi, use your computer's LAN IP, for example `http://192.168.1.20:5000/api`, and keep both devices on the same network.

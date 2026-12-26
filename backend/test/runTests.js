@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import app from '../app.js';
+
+const server = app.listen(0);
+await new Promise(resolve => server.once('listening', resolve));
+const address = server.address();
+const apiUrl = `http://127.0.0.1:${address.port}`;
+
+try {
+  const invalidRegistration = await fetch(`${apiUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'A', email: 'bad-email', password: 'short' }),
+  });
+  const invalidData = await invalidRegistration.json();
+  assert.equal(invalidRegistration.status, 400);
+  assert.match(invalidData.message, /Name must have at least 2 characters/);
+  console.log('PASS registration validation');
+
+  const protectedRoute = await fetch(`${apiUrl}/api/auth/me`);
+  const protectedData = await protectedRoute.json();
+  assert.equal(protectedRoute.status, 401);
+  assert.match(protectedData.message, /log in/);
+  console.log('PASS protected account route');
+} finally {
+  await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+}

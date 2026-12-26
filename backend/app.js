@@ -1,0 +1,17 @@
+import cors from 'cors';
+import express from 'express';
+import authRoutes from './routes/authRoutes.js';
+import { errorHandler } from './middleware/errorHandler.js';
+
+const app = express();
+const allowedOrigin = process.env.CLIENT_ORIGIN || '*';
+
+app.use(cors({ origin: allowedOrigin === '*' ? true : allowedOrigin }));
+app.use(express.json({ limit: '20kb' }));
+
+app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.use('/api/auth', authRoutes);
+app.use((req, res) => res.status(404).json({ message: 'API route not found.' }));
+app.use(errorHandler);
+
+export default app;
