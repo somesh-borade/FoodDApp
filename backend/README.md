@@ -6,6 +6,7 @@
 2. Copy `.env.example` to `.env` and fill in MongoDB Atlas and SMTP values.
 3. Run `npm run dev` while developing or `npm start` to start the API.
 4. The API listens on port `5000` by default. Check `GET /api/health`.
+5. To add starter Home content without replacing existing records, run `npm run seed:home`.
 
 The SMTP settings are needed for forgot password. The app emails a six-digit code that expires after 10 minutes. Passwords are hashed with bcrypt before they are saved.
 
@@ -21,6 +22,9 @@ All request and response bodies use JSON. Authenticated routes expect `Authoriza
 | POST | `/api/auth/logout` | none | Invalidates the current token |
 | POST | `/api/auth/forgot-password` | `{ "email" }` | Emails a reset code when the account exists |
 | POST | `/api/auth/reset-password` | `{ "email", "code", "password" }` | Changes the password and invalidates old tokens |
+| GET | `/api/home` | optional `search` and `category` query values | Returns categories, popular foods, restaurants, and active promotions; requires a login token |
+
+The optional `search` value searches food names/descriptions and restaurant names/cuisines. The optional `category` value is a category MongoDB ID and filters the popular food list.
 
 Passwords must contain at least 8 characters. Registration requires a name with at least 2 characters. The server validates all auth input and does not accept a role from registration requests.
 

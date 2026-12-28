@@ -22,6 +22,12 @@ try {
   assert.equal(protectedRoute.status, 401);
   assert.match(protectedData.message, /log in/);
   console.log('PASS protected account route');
+
+  const homeRoute = await fetch(`${apiUrl}/api/home`);
+  const homeData = await homeRoute.json();
+  assert.equal(homeRoute.status, 401);
+  assert.match(homeData.message, /log in/);
+  console.log('PASS home data is protected for logged-out users');
 } finally {
   await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 }
