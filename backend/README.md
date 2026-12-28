@@ -23,6 +23,11 @@ All request and response bodies use JSON. Authenticated routes expect `Authoriza
 | POST | `/api/auth/forgot-password` | `{ "email" }` | Emails a reset code when the account exists |
 | POST | `/api/auth/reset-password` | `{ "email", "code", "password" }` | Changes the password and invalidates old tokens |
 | GET | `/api/home` | optional `search` and `category` query values | Returns categories, popular foods, restaurants, and active promotions; requires a login token |
+| GET | `/api/restaurants` | optional `search` | Lists active restaurants |
+| GET | `/api/restaurants/:restaurantId` | none | Gets one active restaurant |
+| GET | `/api/restaurants/:restaurantId/foods` | optional `search` | Lists available food from one restaurant |
+| GET | `/api/foods` | optional `search` and `category` | Searches and filters available food; also returns active categories |
+| GET | `/api/foods/:foodId` | none | Gets one available food item with restaurant and category details |
 
 The optional `search` value searches food names/descriptions and restaurant names/cuisines. The optional `category` value is a category MongoDB ID and filters the popular food list.
 

@@ -5,9 +5,13 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import ForgotPasswordScreen from './src/screens/ForgotPasswordScreen';
+import FoodDetailsScreen from './src/screens/FoodDetailsScreen';
+import FoodListScreen from './src/screens/FoodListScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
+import RestaurantDetailsScreen from './src/screens/RestaurantDetailsScreen';
+import RestaurantListScreen from './src/screens/RestaurantListScreen';
 import SplashScreen from './src/screens/SplashScreen';
 import OnboardingScreen from './src/screens/OnboardingScreen';
 
@@ -22,7 +26,13 @@ function AppNavigation() {
         {isLoading ? (
           <Stack.Screen name="Splash" component={SplashScreen} />
         ) : user ? (
-          <Stack.Screen name="Home" component={HomeScreen} />
+          <>
+            <Stack.Screen name="Home" component={HomeScreen} />
+            <Stack.Screen name="FoodList" component={FoodListScreen} />
+            <Stack.Screen name="RestaurantList" component={RestaurantListScreen} />
+            <Stack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} />
+            <Stack.Screen name="FoodDetails" component={FoodDetailsScreen} />
+          </>
         ) : (
           <>
             <Stack.Screen name="Onboarding" component={OnboardingScreen} />

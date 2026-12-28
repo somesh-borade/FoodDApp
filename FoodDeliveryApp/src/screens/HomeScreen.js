@@ -20,7 +20,7 @@ function formatPrice(price) {
   return `₹${Number(price).toFixed(0)}`;
 }
 
-function HomeScreen() {
+function HomeScreen({ navigation }) {
   const { user, logout } = useAuth();
   const [home, setHome] = useState(emptyHome);
   const [searchText, setSearchText] = useState('');
@@ -167,10 +167,11 @@ function HomeScreen() {
                 <Text style={styles.sectionTitle}>{activeSearch ? 'Food results' : 'Popular right now'}</Text>
                 <Text style={styles.sectionSubtitle}>Good picks people keep coming back for</Text>
               </View>
+              <Pressable accessibilityRole="button" onPress={() => navigation.navigate('FoodList')}><Text style={styles.seeAll}>See all</Text></Pressable>
             </View>
             {home.popularFoods.length > 0 ? (
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.foodList}>
-                {home.popularFoods.map(food => <FoodCard key={food._id} food={food} />)}
+                {home.popularFoods.map(food => <FoodCard key={food._id} food={food} onPress={() => navigation.navigate('FoodDetails', { foodId: food._id })} />)}
               </ScrollView>
             ) : (
               <Text style={styles.emptyText}>No dishes found. Try another search or category.</Text>
@@ -181,10 +182,11 @@ function HomeScreen() {
                 <Text style={styles.sectionTitle}>{activeSearch ? 'Restaurants' : 'Recommended for you'}</Text>
                 <Text style={styles.sectionSubtitle}>Local kitchens worth discovering</Text>
               </View>
+              <Pressable accessibilityRole="button" onPress={() => navigation.navigate('RestaurantList')}><Text style={styles.seeAll}>See all</Text></Pressable>
             </View>
             {home.restaurants.length > 0 ? (
               <View style={styles.restaurantList}>
-                {home.restaurants.map(restaurant => <RestaurantCard key={restaurant._id} restaurant={restaurant} />)}
+                {home.restaurants.map(restaurant => <RestaurantCard key={restaurant._id} restaurant={restaurant} onPress={() => navigation.navigate('RestaurantDetails', { restaurantId: restaurant._id })} />)}
               </View>
             ) : (
               <Text style={styles.emptyText}>No restaurants found. Try a different search.</Text>
@@ -198,9 +200,9 @@ function HomeScreen() {
   );
 }
 
-function FoodCard({ food }) {
+function FoodCard({ food, onPress }) {
   return (
-    <View style={styles.foodCard}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={styles.foodCard}>
       {food.imageUrl ? <Image source={{ uri: food.imageUrl }} style={styles.foodImage} /> : <View style={[styles.foodImage, styles.imageFallback]}><Text style={styles.fallbackIcon}>🍽️</Text></View>}
       <Text numberOfLines={1} style={styles.foodName}>{food.name}</Text>
       <Text numberOfLines={1} style={styles.foodRestaurant}>{food.restaurant?.name || 'Local kitchen'}</Text>
@@ -208,13 +210,13 @@ function FoodCard({ food }) {
         <Text style={styles.foodPrice}>{formatPrice(food.price)}</Text>
         <Text style={styles.rating}>★ {Number(food.rating || 0).toFixed(1)}</Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
-function RestaurantCard({ restaurant }) {
+function RestaurantCard({ restaurant, onPress }) {
   return (
-    <View style={styles.restaurantCard}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={styles.restaurantCard}>
       {restaurant.imageUrl ? <Image source={{ uri: restaurant.imageUrl }} style={styles.restaurantImage} /> : <View style={[styles.restaurantImage, styles.imageFallback]}><Text style={styles.fallbackIcon}>🍴</Text></View>}
       <View style={styles.restaurantInfo}>
         <Text numberOfLines={1} style={styles.restaurantName}>{restaurant.name}</Text>
@@ -228,7 +230,7 @@ function RestaurantCard({ restaurant }) {
         </View>
       </View>
       <Text style={styles.cardArrow}>›</Text>
-    </View>
+    </Pressable>
   );
 }
 
@@ -252,9 +254,10 @@ const styles = StyleSheet.create({
   promotionTitle: { color: '#34271F', fontSize: 18, lineHeight: 23, fontWeight: '800', marginTop: 8 },
   promotionSubtitle: { color: '#78675D', fontSize: 11, lineHeight: 16, marginTop: 5 },
   promotionImage: { width: 88, height: 94, borderRadius: 16, backgroundColor: '#F5D4C0' },
-  sectionHeader: { marginTop: 25, marginBottom: 13, paddingHorizontal: 22 },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 25, marginBottom: 13, paddingHorizontal: 22 },
   sectionTitle: { color: '#29221D', fontSize: 18, fontWeight: '800' },
   sectionSubtitle: { color: '#978980', fontSize: 12, marginTop: 4 },
+  seeAll: { color: '#E86524', fontSize: 12, fontWeight: '800', paddingVertical: 7, paddingLeft: 12 },
   categoryList: { paddingHorizontal: 22, paddingBottom: 2 },
   categoryChip: { minWidth: 72, height: 82, paddingHorizontal: 12, borderRadius: 17, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F1E8E0', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
   selectedCategory: { backgroundColor: '#F27735', borderColor: '#F27735' },

@@ -28,6 +28,12 @@ try {
   assert.equal(homeRoute.status, 401);
   assert.match(homeData.message, /log in/);
   console.log('PASS home data is protected for logged-out users');
+
+  const foodsRoute = await fetch(`${apiUrl}/api/foods`);
+  assert.equal(foodsRoute.status, 401);
+  const restaurantsRoute = await fetch(`${apiUrl}/api/restaurants`);
+  assert.equal(restaurantsRoute.status, 401);
+  console.log('PASS food and restaurant routes require login');
 } finally {
   await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 }
