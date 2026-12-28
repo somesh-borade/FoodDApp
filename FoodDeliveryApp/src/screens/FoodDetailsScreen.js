@@ -8,6 +8,23 @@ function FoodDetailsScreen({ route, navigation }) {
   const [food, setFood] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+  const [isAdding, setIsAdding] = useState(false);
+  const [cartMessage, setCartMessage] = useState('');
+  const [cartError, setCartError] = useState('');
+
+  async function addToCart() {
+    setIsAdding(true);
+    setCartMessage('');
+    setCartError('');
+    try {
+      await apiClient.post('/cart/items', { foodId, quantity: 1 });
+      setCartMessage(`${food.name} added to your cart.`);
+    } catch (error) {
+      setCartError(getErrorMessage(error));
+    } finally {
+      setIsAdding(false);
+    }
+  }
 
   useEffect(() => {
     let isCurrent = true;
@@ -45,6 +62,12 @@ function FoodDetailsScreen({ route, navigation }) {
             <View style={styles.ratingRow}><Text style={styles.rating}>★ {Number(food.rating || 0).toFixed(1)}</Text><Text style={styles.ratingNote}>Popular with local food lovers</Text></View>
             <Text style={styles.description}>{food.description || 'Prepared fresh by the restaurant.'}</Text>
             <View style={styles.priceCard}><Text style={styles.priceLabel}>Price</Text><Text style={styles.price}>{formatPrice(food.price)}</Text></View>
+            {!!cartMessage && <Text style={styles.cartMessage}>{cartMessage}</Text>}
+            {!!cartError && <Text style={styles.cartError}>{cartError}</Text>}
+            <Pressable accessibilityRole="button" disabled={isAdding} onPress={addToCart} style={[styles.addButton, isAdding && styles.disabledButton]}>
+              {isAdding ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.addButtonText}>Add to cart · {formatPrice(food.price)}</Text>}
+            </Pressable>
+            {!!cartMessage && <Pressable onPress={() => navigation.navigate('Cart')} style={styles.viewCart}><Text style={styles.viewCartText}>View cart</Text></Pressable>}
 
             {!!food.restaurant && (
               <View style={styles.restaurantSection}>
@@ -88,6 +111,13 @@ const styles = StyleSheet.create({
   priceCard: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F1E8E0', borderRadius: 16, paddingHorizontal: 16, paddingVertical: 14, marginTop: 20 },
   priceLabel: { color: '#75685F', fontSize: 13, fontWeight: '600' },
   price: { color: '#E86524', fontSize: 20, fontWeight: '800' },
+  addButton: { height: 54, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: '#F27735', marginTop: 13 },
+  disabledButton: { opacity: 0.7 },
+  addButtonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  cartMessage: { color: '#367A45', fontSize: 12, fontWeight: '600', marginTop: 11 },
+  cartError: { color: '#B83225', fontSize: 12, marginTop: 11 },
+  viewCart: { alignSelf: 'center', padding: 10, marginTop: 2 },
+  viewCartText: { color: '#E86524', fontSize: 13, fontWeight: '800' },
   restaurantSection: { marginTop: 25 },
   sectionTitle: { color: '#29221D', fontSize: 17, fontWeight: '800', marginBottom: 11 },
   restaurantCard: { flexDirection: 'row', alignItems: 'center', padding: 10, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F1E8E0', borderRadius: 16 },

@@ -91,6 +91,9 @@ function HomeScreen({ navigation }) {
           <Pressable accessibilityRole="button" accessibilityLabel="Log out" onPress={handleLogout} style={styles.avatar}>
             <Text style={styles.avatarText}>{firstName.charAt(0).toUpperCase()}</Text>
           </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Open cart" onPress={() => navigation.navigate('Cart')} style={styles.cartButton}>
+            <Text style={styles.cartIcon}>🛒</Text>
+          </Pressable>
         </View>
 
         <View style={styles.searchBox}>
@@ -238,11 +241,13 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#FFF9F3' },
   container: { flex: 1 },
   content: { paddingBottom: 24 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22, paddingTop: 8, marginBottom: 20 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 22, paddingTop: 8, marginBottom: 20 },
   greeting: { color: '#8A7B71', fontSize: 12, fontWeight: '600', letterSpacing: 0.3 },
   name: { color: '#29221D', fontSize: 24, fontWeight: '800', marginTop: 4 },
-  avatar: { height: 44, width: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FCE4D4', borderWidth: 1, borderColor: '#F4D7C4' },
+  avatar: { height: 44, width: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FCE4D4', borderWidth: 1, borderColor: '#F4D7C4', marginLeft: 'auto' },
   avatarText: { color: '#C95822', fontSize: 17, fontWeight: '800' },
+  cartButton: { height: 44, width: 44, borderRadius: 15, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F1E8E0', alignItems: 'center', justifyContent: 'center', marginLeft: 9 },
+  cartIcon: { fontSize: 20 },
   searchBox: { flexDirection: 'row', alignItems: 'center', height: 54, marginHorizontal: 22, paddingHorizontal: 14, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F0E5DC', borderRadius: 16 },
   searchIcon: { color: '#F27735', fontSize: 25, marginRight: 9, transform: [{ rotate: '-25deg' }] },
   searchInput: { flex: 1, color: '#30251F', fontSize: 14, paddingVertical: 0 },

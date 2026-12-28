@@ -28,6 +28,13 @@ All request and response bodies use JSON. Authenticated routes expect `Authoriza
 | GET | `/api/restaurants/:restaurantId/foods` | optional `search` | Lists available food from one restaurant |
 | GET | `/api/foods` | optional `search` and `category` | Searches and filters available food; also returns active categories |
 | GET | `/api/foods/:foodId` | none | Gets one available food item with restaurant and category details |
+| GET | `/api/cart` | none | Returns the signed-in user's cart and server-calculated totals |
+| POST | `/api/cart/items` | `{ "foodId", "quantity" }` | Adds food using its current database price |
+| PATCH | `/api/cart/items/:foodId` | `{ "quantity" }` | Changes an item quantity from 1 to 99 |
+| DELETE | `/api/cart/items/:foodId` | none | Removes one item |
+| DELETE | `/api/cart` | none | Clears the signed-in user's cart |
+
+Cart endpoints require login. The client sends only a food ID and quantity; prices and totals are calculated from current MongoDB food records. Delivery is zero in the cart until checkout adds an address and delivery charge.
 
 The optional `search` value searches food names/descriptions and restaurant names/cuisines. The optional `category` value is a category MongoDB ID and filters the popular food list.
 

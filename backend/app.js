@@ -4,6 +4,7 @@ import authRoutes from './routes/authRoutes.js';
 import homeRoutes from './routes/homeRoutes.js';
 import foodRoutes from './routes/foodRoutes.js';
 import restaurantRoutes from './routes/restaurantRoutes.js';
+import cartRoutes from './routes/cartRoutes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -17,6 +18,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/home', homeRoutes);
 app.use('/api/foods', foodRoutes);
 app.use('/api/restaurants', restaurantRoutes);
+app.use('/api/cart', cartRoutes);
 app.use((req, res) => res.status(404).json({ message: 'API route not found.' }));
 app.use(errorHandler);
 

@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import ForgotPasswordScreen from './src/screens/ForgotPasswordScreen';
+import CartScreen from './src/screens/CartScreen';
 import FoodDetailsScreen from './src/screens/FoodDetailsScreen';
 import FoodListScreen from './src/screens/FoodListScreen';
 import HomeScreen from './src/screens/HomeScreen';
@@ -28,6 +29,7 @@ function AppNavigation() {
         ) : user ? (
           <>
             <Stack.Screen name="Home" component={HomeScreen} />
+            <Stack.Screen name="Cart" component={CartScreen} />
             <Stack.Screen name="FoodList" component={FoodListScreen} />
             <Stack.Screen name="RestaurantList" component={RestaurantListScreen} />
             <Stack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} />
