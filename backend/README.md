@@ -39,12 +39,21 @@ All request and response bodies use JSON. Authenticated routes expect `Authoriza
 | DELETE | `/api/addresses/:addressId` | none | Deletes an address owned by the signed-in user |
 | POST | `/api/checkout/summary` | `{ "addressId" }` | Recalculates cart items, subtotal, delivery fee, and total from MongoDB |
 | POST | `/api/orders` | `{ "addressId", "paymentMethod": "COD" }` | Creates a cash-on-delivery order and clears the user's cart |
+| GET | `/api/orders` | none | Lists the signed-in user's recent orders |
+| GET | `/api/orders/:orderId` | none | Gets one of the signed-in user's orders |
+| PATCH | `/api/orders/:orderId/cancel` | none | Cancels an order while pending or confirmed |
+| POST | `/api/orders/:orderId/reorder` | none | Adds available items to the user's cart at current menu prices |
+| GET | `/api/users/me` | none | Returns the signed-in user's profile |
+| PATCH | `/api/users/me` | `{ "name", "email" }` | Updates the signed-in user's name and email |
+| PATCH | `/api/users/me/password` | `{ "currentPassword", "newPassword" }` | Changes the password and returns a refreshed session token |
 
 Cart endpoints require login. The client sends only a food ID and quantity; prices and totals are calculated from current MongoDB food records. Delivery is zero in the cart until checkout adds an address and delivery charge.
 
 Address endpoints also require login and only return or change records owned by the signed-in user. Checkout currently applies a fixed ₹40 delivery fee, validates that the selected address belongs to the user, and checks that all cart food remains available.
 
 Order placement also requires login. The backend rechecks the address, cart, food availability, and current food prices. It stores an order snapshot and marks COD payment as `pending`. After saving the order, it clears the cart; if clearing fails, it removes the new order and returns an error. This flow also works with MongoDB servers that do not support transactions.
+
+Profile routes require login. A password change checks the current password, hashes the new password, invalidates older sessions, and gives the active device a fresh token.
 
 The optional `search` value searches food names/descriptions and restaurant names/cuisines. The optional `category` value is a category MongoDB ID and filters the popular food list.
 

@@ -1,9 +1,14 @@
 import { Router } from 'express';
-import { placeOrder } from '../controllers/orderController.js';
+import { cancelOrder, getOrder, getOrders, placeOrder, reorder } from '../controllers/orderController.js';
 import { requireAuth } from '../middleware/authMiddleware.js';
 
 const router = Router();
 
-router.post('/', requireAuth, placeOrder);
+router.use(requireAuth);
+router.post('/', placeOrder);
+router.get('/', getOrders);
+router.get('/:orderId', getOrder);
+router.patch('/:orderId/cancel', cancelOrder);
+router.post('/:orderId/reorder', reorder);
 
 export default router;

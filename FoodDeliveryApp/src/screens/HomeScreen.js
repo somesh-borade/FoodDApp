@@ -21,7 +21,7 @@ function formatPrice(price) {
 }
 
 function HomeScreen({ navigation }) {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [home, setHome] = useState(emptyHome);
   const [searchText, setSearchText] = useState('');
   const [activeSearch, setActiveSearch] = useState('');
@@ -30,14 +30,6 @@ function HomeScreen({ navigation }) {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [reloadNumber, setReloadNumber] = useState(0);
-
-  async function handleLogout() {
-    try {
-      await logout();
-    } catch (error) {
-      // The auth context clears the saved session even if the API is offline.
-    }
-  }
 
   const loadHome = useCallback(async () => {
     setErrorMessage('');
@@ -88,7 +80,10 @@ function HomeScreen({ navigation }) {
             <Text style={styles.greeting}>Good food, good day</Text>
             <Text style={styles.name}>Hello, {firstName} 👋</Text>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Log out" onPress={handleLogout} style={styles.avatar}>
+          <Pressable accessibilityRole="button" accessibilityLabel="View orders" onPress={() => navigation.navigate('Orders')} style={styles.ordersButton}>
+            <Text style={styles.ordersIcon}>📦</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => navigation.navigate('Profile')} style={styles.avatar}>
             <Text style={styles.avatarText}>{firstName.charAt(0).toUpperCase()}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel="Open cart" onPress={() => navigation.navigate('Cart')} style={styles.cartButton}>
@@ -244,7 +239,9 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 22, paddingTop: 8, marginBottom: 20 },
   greeting: { color: '#8A7B71', fontSize: 12, fontWeight: '600', letterSpacing: 0.3 },
   name: { color: '#29221D', fontSize: 24, fontWeight: '800', marginTop: 4 },
-  avatar: { height: 44, width: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FCE4D4', borderWidth: 1, borderColor: '#F4D7C4', marginLeft: 'auto' },
+  ordersButton: { height: 44, width: 44, borderRadius: 15, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F1E8E0', alignItems: 'center', justifyContent: 'center', marginLeft: 'auto' },
+  ordersIcon: { fontSize: 19 },
+  avatar: { height: 44, width: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FCE4D4', borderWidth: 1, borderColor: '#F4D7C4', marginLeft: 8 },
   avatarText: { color: '#C95822', fontSize: 17, fontWeight: '800' },
   cartButton: { height: 44, width: 44, borderRadius: 15, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#F1E8E0', alignItems: 'center', justifyContent: 'center', marginLeft: 9 },
   cartIcon: { fontSize: 20 },

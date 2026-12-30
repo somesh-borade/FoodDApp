@@ -41,6 +41,17 @@ export function AuthProvider({ children }) {
     await saveSession(response);
   }
 
+  async function updateProfile(name, email) {
+    const response = await apiClient.patch('/users/me', { name, email });
+    setUser(response.data.user);
+    return response.data.user;
+  }
+
+  async function changePassword(currentPassword, newPassword) {
+    const response = await apiClient.patch('/users/me/password', { currentPassword, newPassword });
+    await saveSession(response);
+  }
+
   async function logout() {
     try {
       await apiClient.post('/auth/logout');
@@ -51,7 +62,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, login, register, updateProfile, changePassword, logout }}>
       {children}
     </AuthContext.Provider>
   );

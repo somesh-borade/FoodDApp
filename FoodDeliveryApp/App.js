@@ -10,6 +10,11 @@ import AddressFormScreen from './src/screens/AddressFormScreen';
 import CheckoutScreen from './src/screens/CheckoutScreen';
 import PaymentScreen from './src/screens/PaymentScreen';
 import OrderConfirmationScreen from './src/screens/OrderConfirmationScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
+import ChangePasswordScreen from './src/screens/ChangePasswordScreen';
+import ManageAddressesScreen from './src/screens/ManageAddressesScreen';
+import OrdersScreen from './src/screens/OrdersScreen';
+import OrderDetailsScreen from './src/screens/OrderDetailsScreen';
 import FoodDetailsScreen from './src/screens/FoodDetailsScreen';
 import FoodListScreen from './src/screens/FoodListScreen';
 import HomeScreen from './src/screens/HomeScreen';
@@ -38,6 +43,11 @@ function AppNavigation() {
             <Stack.Screen name="AddressForm" component={AddressFormScreen} />
             <Stack.Screen name="Payment" component={PaymentScreen} />
             <Stack.Screen name="OrderConfirmation" component={OrderConfirmationScreen} />
+            <Stack.Screen name="Profile" component={ProfileScreen} />
+            <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+            <Stack.Screen name="ManageAddresses" component={ManageAddressesScreen} />
+            <Stack.Screen name="Orders" component={OrdersScreen} />
+            <Stack.Screen name="OrderDetails" component={OrderDetailsScreen} />
             <Stack.Screen name="FoodList" component={FoodListScreen} />
             <Stack.Screen name="RestaurantList" component={RestaurantListScreen} />
             <Stack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} />

@@ -23,9 +23,10 @@ function OrderConfirmationScreen({ navigation, route }) {
           <View style={styles.row}><Text style={styles.totalLabel}>Total to pay</Text><Text style={styles.total}>₹{Number(order.total).toFixed(0)}</Text></View>
         </View>
 
-        <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Home')} style={styles.button}>
-          <Text style={styles.buttonText}>Back to home</Text>
+        <Pressable accessibilityRole="button" onPress={() => navigation.navigate('OrderDetails', { orderId: order._id })} style={styles.button}>
+          <Text style={styles.buttonText}>View order</Text>
         </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Home')} style={styles.homeButton}><Text style={styles.homeButtonText}>Back to home</Text></Pressable>
       </View>
     </SafeAreaView>
   );
@@ -55,6 +56,8 @@ const styles = StyleSheet.create({
   total: { color: '#E86524', fontSize: 18, fontWeight: '800' },
   button: { height: 54, backgroundColor: '#F27735', alignItems: 'center', justifyContent: 'center', borderRadius: 16, marginTop: 22 },
   buttonText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  homeButton: { alignItems: 'center', paddingVertical: 13 },
+  homeButtonText: { color: '#E86524', fontSize: 12, fontWeight: '800' },
 });
 
 export default OrderConfirmationScreen;
