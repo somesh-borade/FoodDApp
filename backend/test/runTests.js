@@ -39,7 +39,9 @@ try {
   assert.equal(addressRoute.status, 401);
   const checkoutRoute = await fetch(`${apiUrl}/api/checkout/summary`, { method: 'POST' });
   assert.equal(checkoutRoute.status, 401);
-  console.log('PASS food, restaurant, cart, address, and checkout routes require login');
+  const orderRoute = await fetch(`${apiUrl}/api/orders`, { method: 'POST' });
+  assert.equal(orderRoute.status, 401);
+  console.log('PASS food, restaurant, cart, address, checkout, and order routes require login');
 } finally {
   await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 }

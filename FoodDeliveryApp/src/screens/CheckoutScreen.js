@@ -152,6 +152,11 @@ function CheckoutScreen({ navigation, route }) {
           </View>
         )}
 
+        {summary && (
+          <Pressable onPress={() => navigation.navigate('Payment', { addressId: selectedAddressId })} style={styles.paymentButton}>
+            <Text style={styles.paymentButtonText}>Continue to payment · {formatPrice(summary.total)}</Text>
+          </Pressable>
+        )}
         <Text style={styles.nextStep}>Payment method and placing the order are the next step.</Text>
       </ScrollView>
     </SafeAreaView>
@@ -213,6 +218,8 @@ const styles = StyleSheet.create({
   totalLabel: { color: '#30251F', fontSize: 14, fontWeight: '800' },
   totalValue: { color: '#E86524', fontSize: 17, fontWeight: '800' },
   nextStep: { color: '#978980', fontSize: 11, textAlign: 'center', marginTop: 13 },
+  paymentButton: { height: 53, borderRadius: 16, backgroundColor: '#F27735', alignItems: 'center', justifyContent: 'center', marginTop: 18 },
+  paymentButtonText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
 });
 
 export default CheckoutScreen;

@@ -8,6 +8,8 @@ import ForgotPasswordScreen from './src/screens/ForgotPasswordScreen';
 import CartScreen from './src/screens/CartScreen';
 import AddressFormScreen from './src/screens/AddressFormScreen';
 import CheckoutScreen from './src/screens/CheckoutScreen';
+import PaymentScreen from './src/screens/PaymentScreen';
+import OrderConfirmationScreen from './src/screens/OrderConfirmationScreen';
 import FoodDetailsScreen from './src/screens/FoodDetailsScreen';
 import FoodListScreen from './src/screens/FoodListScreen';
 import HomeScreen from './src/screens/HomeScreen';
@@ -34,6 +36,8 @@ function AppNavigation() {
             <Stack.Screen name="Cart" component={CartScreen} />
             <Stack.Screen name="Checkout" component={CheckoutScreen} />
             <Stack.Screen name="AddressForm" component={AddressFormScreen} />
+            <Stack.Screen name="Payment" component={PaymentScreen} />
+            <Stack.Screen name="OrderConfirmation" component={OrderConfirmationScreen} />
             <Stack.Screen name="FoodList" component={FoodListScreen} />
             <Stack.Screen name="RestaurantList" component={RestaurantListScreen} />
             <Stack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} />
