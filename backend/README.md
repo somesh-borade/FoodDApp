@@ -33,8 +33,15 @@ All request and response bodies use JSON. Authenticated routes expect `Authoriza
 | PATCH | `/api/cart/items/:foodId` | `{ "quantity" }` | Changes an item quantity from 1 to 99 |
 | DELETE | `/api/cart/items/:foodId` | none | Removes one item |
 | DELETE | `/api/cart` | none | Clears the signed-in user's cart |
+| GET | `/api/addresses` | none | Lists the signed-in user's saved addresses |
+| POST | `/api/addresses` | address fields | Saves an address; first address becomes default |
+| PATCH | `/api/addresses/:addressId` | address fields | Edits an address owned by the signed-in user |
+| DELETE | `/api/addresses/:addressId` | none | Deletes an address owned by the signed-in user |
+| POST | `/api/checkout/summary` | `{ "addressId" }` | Recalculates cart items, subtotal, delivery fee, and total from MongoDB |
 
 Cart endpoints require login. The client sends only a food ID and quantity; prices and totals are calculated from current MongoDB food records. Delivery is zero in the cart until checkout adds an address and delivery charge.
+
+Address endpoints also require login and only return or change records owned by the signed-in user. Checkout currently applies a fixed ₹40 delivery fee, validates that the selected address belongs to the user, and checks that all cart food remains available.
 
 The optional `search` value searches food names/descriptions and restaurant names/cuisines. The optional `category` value is a category MongoDB ID and filters the popular food list.
 

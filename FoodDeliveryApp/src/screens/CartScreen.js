@@ -48,6 +48,10 @@ function CartScreen({ navigation }) {
     navigation.navigate('Home');
   }
 
+  function openCheckout() {
+    navigation.navigate('Checkout');
+  }
+
   if (isLoading) {
     return <SafeAreaView style={styles.safeArea}><View style={styles.center}><ActivityIndicator size="large" color="#F27735" /></View></SafeAreaView>;
   }
@@ -124,7 +128,7 @@ function CartScreen({ navigation }) {
           <SummaryRow label="Total" value={formatPrice(cart.total)} strong />
         </View>
         <Text style={styles.totalNote}>Food prices are refreshed from the menu. Delivery is calculated when you add an address.</Text>
-        <Pressable onPress={continueShopping} style={styles.continueButton}><Text style={styles.continueText}>Continue shopping</Text></Pressable>
+        <Pressable onPress={openCheckout} style={styles.continueButton}><Text style={styles.continueText}>Proceed to checkout</Text></Pressable>
       </ScrollView>
     </SafeAreaView>
   );
