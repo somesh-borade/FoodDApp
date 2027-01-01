@@ -26,7 +26,7 @@ function OrderConfirmationScreen({ navigation, route }) {
         <Pressable accessibilityRole="button" onPress={() => navigation.navigate('OrderDetails', { orderId: order._id })} style={styles.button}>
           <Text style={styles.buttonText}>View order</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Home')} style={styles.homeButton}><Text style={styles.homeButtonText}>Back to home</Text></Pressable>
+        <Pressable accessibilityRole="button" onPress={() => navigation.navigate('CustomerTabs', { screen: 'Home' })} style={styles.homeButton}><Text style={styles.homeButtonText}>Back to home</Text></Pressable>
       </View>
     </SafeAreaView>
   );

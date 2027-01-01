@@ -48,7 +48,7 @@ function OrderDetailsScreen({ navigation, route }) {
     setErrorMessage('');
     try {
       await apiClient.post(`/orders/${orderId}/reorder`);
-      navigation.navigate('Cart');
+      navigation.navigate('CustomerTabs', { screen: 'Cart' });
     } catch (error) {
       setErrorMessage(getErrorMessage(error));
     } finally {

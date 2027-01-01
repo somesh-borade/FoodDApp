@@ -67,7 +67,7 @@ function FoodDetailsScreen({ route, navigation }) {
             <Pressable accessibilityRole="button" disabled={isAdding} onPress={addToCart} style={[styles.addButton, isAdding && styles.disabledButton]}>
               {isAdding ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.addButtonText}>Add to cart · {formatPrice(food.price)}</Text>}
             </Pressable>
-            {!!cartMessage && <Pressable onPress={() => navigation.navigate('Cart')} style={styles.viewCart}><Text style={styles.viewCartText}>View cart</Text></Pressable>}
+            {!!cartMessage && <Pressable onPress={() => navigation.navigate('CustomerTabs', { screen: 'Cart' })} style={styles.viewCart}><Text style={styles.viewCartText}>View cart</Text></Pressable>}
 
             {!!food.restaurant && (
               <View style={styles.restaurantSection}>
