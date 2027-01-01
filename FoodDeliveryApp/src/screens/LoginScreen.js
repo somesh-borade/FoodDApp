@@ -52,6 +52,7 @@ function LoginScreen({ navigation }) {
             <Text style={styles.footerText}>New to MunchMate? </Text>
             <Pressable onPress={() => navigation.navigate('Register')}><Text style={styles.link}>Create an account</Text></Pressable>
           </View>
+          <Pressable onPress={() => navigation.navigate('AdminLogin')} style={styles.adminLink}><Text style={styles.link}>Admin sign in</Text></Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -71,6 +72,7 @@ const styles = StyleSheet.create({
   error: { color: '#B83225', fontSize: 13, marginBottom: 10, lineHeight: 19 },
   footer: { flexDirection: 'row', justifyContent: 'center', marginTop: 'auto', paddingTop: 30 },
   footerText: { color: '#857970', fontSize: 14 },
+  adminLink: { alignSelf: 'center', padding: 12, marginTop: 8 },
 });
 
 export default LoginScreen;

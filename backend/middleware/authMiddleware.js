@@ -13,9 +13,9 @@ export async function requireAuth(req, res, next) {
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(decoded.userId).select('name email role tokenVersion');
+    const user = await User.findById(decoded.userId).select('name email role tokenVersion isActive');
 
-    if (!user || user.tokenVersion !== decoded.tokenVersion) {
+    if (!user || !user.isActive || user.tokenVersion !== decoded.tokenVersion) {
       return res.status(401).json({ message: 'Your session has expired. Please log in again.' });
     }
 
@@ -27,4 +27,11 @@ export async function requireAuth(req, res, next) {
     }
     next(error);
   }
+}
+
+export function requireAdmin(req, res, next) {
+  if (req.user?.role !== 'admin') {
+    return res.status(403).json({ message: 'Admin access is required.' });
+  }
+  next();
 }

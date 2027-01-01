@@ -36,6 +36,11 @@ export function AuthProvider({ children }) {
     await saveSession(response);
   }
 
+  async function adminLogin(email, password) {
+    const response = await apiClient.post('/auth/admin-login', { email, password });
+    await saveSession(response);
+  }
+
   async function register(name, email, password) {
     const response = await apiClient.post('/auth/register', { name, email, password });
     await saveSession(response);
@@ -62,7 +67,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, register, updateProfile, changePassword, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, login, adminLogin, register, updateProfile, changePassword, logout }}>
       {children}
     </AuthContext.Provider>
   );

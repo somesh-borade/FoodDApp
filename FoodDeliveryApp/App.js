@@ -24,6 +24,12 @@ import RestaurantDetailsScreen from './src/screens/RestaurantDetailsScreen';
 import RestaurantListScreen from './src/screens/RestaurantListScreen';
 import SplashScreen from './src/screens/SplashScreen';
 import OnboardingScreen from './src/screens/OnboardingScreen';
+import AdminLoginScreen from './src/screens/AdminLoginScreen';
+import AdminDashboardScreen from './src/screens/AdminDashboardScreen';
+import AdminCatalogScreen from './src/screens/AdminCatalogScreen';
+import AdminCatalogFormScreen from './src/screens/AdminCatalogFormScreen';
+import AdminOrdersScreen from './src/screens/AdminOrdersScreen';
+import AdminUsersScreen from './src/screens/AdminUsersScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -35,6 +41,14 @@ function AppNavigation() {
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {isLoading ? (
           <Stack.Screen name="Splash" component={SplashScreen} />
+        ) : user?.role === 'admin' ? (
+          <>
+            <Stack.Screen name="AdminDashboard" component={AdminDashboardScreen} />
+            <Stack.Screen name="AdminCatalog" component={AdminCatalogScreen} />
+            <Stack.Screen name="AdminCatalogForm" component={AdminCatalogFormScreen} />
+            <Stack.Screen name="AdminOrders" component={AdminOrdersScreen} />
+            <Stack.Screen name="AdminUsers" component={AdminUsersScreen} />
+          </>
         ) : user ? (
           <>
             <Stack.Screen name="Home" component={HomeScreen} />
@@ -59,6 +73,7 @@ function AppNavigation() {
             <Stack.Screen name="Login" component={LoginScreen} />
             <Stack.Screen name="Register" component={RegisterScreen} />
             <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+            <Stack.Screen name="AdminLogin" component={AdminLoginScreen} />
           </>
         )}
       </Stack.Navigator>

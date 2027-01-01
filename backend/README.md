@@ -7,6 +7,7 @@
 3. Run `npm run dev` while developing or `npm start` to start the API.
 4. The API listens on port `5000` by default. Check `GET /api/health`.
 5. To add starter Home content without replacing existing records, run `npm run seed:home`.
+6. To create or reset an admin account, set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `.env`, then run `npm run admin:create`.
 
 The SMTP settings are needed for forgot password. The app emails a six-digit code that expires after 10 minutes. Passwords are hashed with bcrypt before they are saved.
 
@@ -18,6 +19,7 @@ All request and response bodies use JSON. Authenticated routes expect `Authoriza
 | --- | --- | --- | --- |
 | POST | `/api/auth/register` | `{ "name", "email", "password" }` | Creates a customer and returns `{ "token", "user" }` |
 | POST | `/api/auth/login` | `{ "email", "password" }` | Returns `{ "token", "user" }` |
+| POST | `/api/auth/admin-login` | `{ "email", "password" }` | Signs in only an active admin account |
 | GET | `/api/auth/me` | none | Returns the signed-in user |
 | POST | `/api/auth/logout` | none | Invalidates the current token |
 | POST | `/api/auth/forgot-password` | `{ "email" }` | Emails a reset code when the account exists |
@@ -54,6 +56,24 @@ Address endpoints also require login and only return or change records owned by 
 Order placement also requires login. The backend rechecks the address, cart, food availability, and current food prices. It stores an order snapshot and marks COD payment as `pending`. After saving the order, it clears the cart; if clearing fails, it removes the new order and returns an error. This flow also works with MongoDB servers that do not support transactions.
 
 Profile routes require login. A password change checks the current password, hashes the new password, invalidates older sessions, and gives the active device a fresh token.
+
+## Admin API
+
+Create the first administrator with the `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` values in `.env`, then run `npm run admin:create`. The setup script creates the account or resets the password for an existing admin with that email. It will not promote a customer account. Admin endpoints require a token from `/api/auth/admin-login`; customer tokens receive `403`.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/admin/dashboard` | Counts and recent orders |
+| GET, POST | `/api/admin/categories` | List or create categories |
+| PATCH, DELETE | `/api/admin/categories/:id` | Edit or delete an unused category |
+| GET, POST | `/api/admin/restaurants` | List or create restaurants |
+| PATCH, DELETE | `/api/admin/restaurants/:id` | Edit or delete a restaurant with no food items |
+| GET, POST | `/api/admin/foods` | List or create food items |
+| PATCH, DELETE | `/api/admin/foods/:id` | Edit or delete food items |
+| GET | `/api/admin/orders` | List recent orders |
+| PATCH | `/api/admin/orders/:id/status` | Set pending, confirmed, preparing, out_for_delivery, delivered, or cancelled |
+| GET | `/api/admin/users` | List accounts without password data |
+| PATCH | `/api/admin/users/:id/status` | Activate or deactivate an account |
 
 The optional `search` value searches food names/descriptions and restaurant names/cuisines. The optional `category` value is a category MongoDB ID and filters the popular food list.
 

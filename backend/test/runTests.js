@@ -29,6 +29,12 @@ try {
   assert.match(homeData.message, /log in/);
   console.log('PASS home data is protected for logged-out users');
 
+  const adminRoute = await fetch(`${apiUrl}/api/admin/dashboard`);
+  const adminData = await adminRoute.json();
+  assert.equal(adminRoute.status, 401);
+  assert.match(adminData.message, /log in/);
+  console.log('PASS admin dashboard requires authentication');
+
   const foodsRoute = await fetch(`${apiUrl}/api/foods`);
   assert.equal(foodsRoute.status, 401);
   const restaurantsRoute = await fetch(`${apiUrl}/api/restaurants`);

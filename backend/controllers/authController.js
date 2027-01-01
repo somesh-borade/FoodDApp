@@ -43,8 +43,24 @@ export async function login(req, res, next) {
     const user = await User.findOne({ email }).select('+password');
     const passwordMatches = user && await bcrypt.compare(req.body.password, user.password);
 
-    if (!passwordMatches) {
+    if (!passwordMatches || !user.isActive) {
       return res.status(401).json({ message: 'Email or password is incorrect.' });
+    }
+
+    return res.json({ token: makeToken(user), user: publicUser(user) });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function adminLogin(req, res, next) {
+  try {
+    const email = req.body.email.trim().toLowerCase();
+    const user = await User.findOne({ email }).select('+password');
+    const passwordMatches = user && await bcrypt.compare(req.body.password, user.password);
+
+    if (!passwordMatches || !user.isActive || user.role !== 'admin') {
+      return res.status(401).json({ message: 'Admin email or password is incorrect.' });
     }
 
     return res.json({ token: makeToken(user), user: publicUser(user) });
