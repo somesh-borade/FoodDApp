@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import apiClient, { getErrorMessage } from '../services/apiClient';
+import AppDialog from '../components/AppDialog';
 
 function OrderDetailsScreen({ navigation, route }) {
   const { orderId } = route.params;
@@ -10,6 +11,7 @@ function OrderDetailsScreen({ navigation, route }) {
   const [isWorking, setIsWorking] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [showCancelDialog, setShowCancelDialog] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -39,13 +41,6 @@ function OrderDetailsScreen({ navigation, route }) {
     } finally {
       setIsWorking(false);
     }
-  }
-
-  function confirmCancel() {
-    Alert.alert('Cancel this order?', 'You can cancel before preparation begins.', [
-      { text: 'Keep order', style: 'cancel' },
-      { text: 'Cancel order', style: 'destructive', onPress: cancelOrder },
-    ]);
   }
 
   async function reorder() {
@@ -91,8 +86,9 @@ function OrderDetailsScreen({ navigation, route }) {
         {!!errorMessage && <Text accessibilityRole="alert" style={styles.errorMessage}>{errorMessage}</Text>}
         {!!successMessage && <Text style={styles.success}>{successMessage}</Text>}
         <Pressable disabled={isWorking} onPress={reorder} style={styles.reorderButton}>{isWorking ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.reorderText}>Reorder these items</Text>}</Pressable>
-        {canCancel && <Pressable disabled={isWorking} onPress={confirmCancel} style={styles.cancelButton}><Text style={styles.cancelText}>Cancel order</Text></Pressable>}
+        {canCancel && <Pressable disabled={isWorking} onPress={() => setShowCancelDialog(true)} style={styles.cancelButton}><Text style={styles.cancelText}>Cancel order</Text></Pressable>}
       </ScrollView>
+      <AppDialog visible={showCancelDialog} title="Cancel this order?" message="You can cancel before preparation begins." confirmText="Cancel order" cancelText="Keep order" danger onConfirm={async () => { setShowCancelDialog(false); await cancelOrder(); }} onCancel={() => setShowCancelDialog(false)} />
     </SafeAreaView>
   );
 }

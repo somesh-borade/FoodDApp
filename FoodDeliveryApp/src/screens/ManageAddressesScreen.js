@@ -1,13 +1,15 @@
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import apiClient, { getErrorMessage } from '../services/apiClient';
+import AppDialog from '../components/AppDialog';
 
 function ManageAddressesScreen({ navigation }) {
   const [addresses, setAddresses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+  const [addressToDelete, setAddressToDelete] = useState(null);
 
   const loadAddresses = useCallback(async () => {
     setErrorMessage('');
@@ -26,21 +28,19 @@ function ManageAddressesScreen({ navigation }) {
   }, [loadAddresses]));
 
   function removeAddress(address) {
-    Alert.alert('Delete this address?', address.addressLine1, [
-      { text: 'Keep address', style: 'cancel' },
-      {
-        text: 'Delete',
-        style: 'destructive',
-        onPress: async () => {
-          try {
-            await apiClient.delete(`/addresses/${address._id}`);
-            setAddresses(current => current.filter(item => item._id !== address._id));
-          } catch (error) {
-            setErrorMessage(getErrorMessage(error));
-          }
-        },
-      },
-    ]);
+    setAddressToDelete(address);
+  }
+
+  async function confirmDeleteAddress() {
+    if (!addressToDelete) return;
+    try {
+      await apiClient.delete(`/addresses/${addressToDelete._id}`);
+      setAddresses(current => current.filter(item => item._id !== addressToDelete._id));
+      setAddressToDelete(null);
+    } catch (error) {
+      setErrorMessage(getErrorMessage(error));
+      setAddressToDelete(null);
+    }
   }
 
   return (
@@ -81,6 +81,7 @@ function ManageAddressesScreen({ navigation }) {
           ))}
         </ScrollView>
       )}
+      <AppDialog visible={!!addressToDelete} title="Delete this address?" message={addressToDelete?.addressLine1} confirmText="Delete address" cancelText="Keep address" danger onConfirm={confirmDeleteAddress} onCancel={() => setAddressToDelete(null)} />
     </SafeAreaView>
   );
 }
