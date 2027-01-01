@@ -44,6 +44,7 @@ function AppNavigation() {
         ) : user?.role === 'admin' ? (
           <>
             <Stack.Screen name="AdminDashboard" component={AdminDashboardScreen} />
+            <Stack.Screen name="AdminChangePassword" component={ChangePasswordScreen} />
             <Stack.Screen name="AdminCatalog" component={AdminCatalogScreen} />
             <Stack.Screen name="AdminCatalogForm" component={AdminCatalogFormScreen} />
             <Stack.Screen name="AdminOrders" component={AdminOrdersScreen} />

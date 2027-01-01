@@ -50,7 +50,7 @@ export async function createCategory(req, res, next) {
     const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
     const slug = slugFrom(req.body.slug || name);
     if (name.length < 2 || !slug) return next(validationError('Enter a category name.'));
-    const category = await Category.create({ name, slug, icon: req.body.icon || 'Food', imageUrl: req.body.imageUrl || '' });
+    const category = await Category.create({ name, slug, icon: req.body.icon || 'Food', imageUrl: req.body.imageUrl || '', isActive: req.body.isActive !== false });
     res.status(201).json({ category });
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ message: 'A category with this name or slug already exists.' });

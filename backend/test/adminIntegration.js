@@ -51,17 +51,22 @@ try {
   assert.equal((await request('/api/admin/dashboard', 'GET', adminToken)).status, 200);
   console.log('PASS admin sign-in, dashboard access, and customer role denial');
 
-  const categoryResult = await request('/api/admin/categories', 'POST', adminToken, { name: `Test ${suffix}`, slug: `test-${suffix}` });
+  const categoryResult = await request('/api/admin/categories', 'POST', adminToken, { name: `Test ${suffix}`, slug: `test-${suffix}`, isActive: false });
   assert.equal(categoryResult.status, 201);
   category = categoryResult.data.category;
-  const restaurantResult = await request('/api/admin/restaurants', 'POST', adminToken, { name: `Test ${suffix}`, slug: `restaurant-${suffix}`, cuisine: 'Test', deliveryFee: 10 });
+  assert.equal(category.isActive, false);
+  const restaurantResult = await request('/api/admin/restaurants', 'POST', adminToken, { name: `Test ${suffix}`, slug: `restaurant-${suffix}`, cuisine: 'Test', deliveryFee: 10, isActive: false });
   assert.equal(restaurantResult.status, 201);
   restaurant = restaurantResult.data.restaurant;
-  const foodResult = await request('/api/admin/foods', 'POST', adminToken, { name: `Test ${suffix}`, slug: `food-${suffix}`, price: 50, categoryId: category._id, restaurantId: restaurant._id });
+  assert.equal(restaurant.isActive, false);
+  const foodResult = await request('/api/admin/foods', 'POST', adminToken, { name: `Test ${suffix}`, slug: `food-${suffix}`, price: 50, categoryId: category._id, restaurantId: restaurant._id, isAvailable: false });
   assert.equal(foodResult.status, 201);
   food = foodResult.data.food;
-  assert.equal((await request(`/api/admin/foods/${food._id}`, 'PATCH', adminToken, { name: `Updated ${suffix}`, slug: `updated-${suffix}`, price: 55, categoryId: category._id, restaurantId: restaurant._id })).status, 200);
-  console.log('PASS category, restaurant, and food create/update APIs');
+  assert.equal(food.isAvailable, false);
+  const updatedFood = await request(`/api/admin/foods/${food._id}`, 'PATCH', adminToken, { name: `Updated ${suffix}`, slug: `updated-${suffix}`, price: 55, categoryId: category._id, restaurantId: restaurant._id, isAvailable: true });
+  assert.equal(updatedFood.status, 200);
+  assert.equal(updatedFood.data.food.isAvailable, true);
+  console.log('PASS category, restaurant, and food create/update/availability APIs');
 
   order = await Order.create({
     orderNumber: `TEST-${suffix}`, user: customer._id,

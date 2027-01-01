@@ -5,7 +5,7 @@ import AuthButton from '../components/AuthButton';
 import AuthField from '../components/AuthField';
 import apiClient, { getErrorMessage } from '../services/apiClient';
 
-function ForgotPasswordScreen({ navigation }) {
+function ForgotPasswordScreen({ navigation, route }) {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
@@ -54,7 +54,7 @@ function ForgotPasswordScreen({ navigation }) {
         password,
       });
       setMessage(response.data.message);
-      setTimeout(() => navigation.replace('Login'), 1200);
+      setTimeout(() => navigation.replace(route.params?.loginScreen || 'Login'), 1200);
     } catch (error) {
       setErrorMessage(getErrorMessage(error));
     } finally {
